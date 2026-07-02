@@ -4,9 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AFAQ HOLDINGS - حلول تحويلية عبر مختلف القطاعات</title>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="styles.js" as="script">
+    
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="styles.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo.png">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="AFAQ Holdings - شركة رائدة في المقاولات العامة، تكنولوجيا المعلومات، البرمجة، والتطوير العقاري">
+    <meta name="keywords" content="مقاولات، تكنولوجيا المعلومات، برمجة، تطوير عقاري، شبكات، كاميرات مراقبة">
+    <meta name="author" content="AFAQ Holdings">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="AFAQ HOLDINGS - حلول تحويلية عبر مختلف القطاعات">
+    <meta property="og:description" content="نقود الابتكار مع التركيز على التنمية المستدامة لدفع النمو الاقتصادي">
+    <meta property="og:image" content="images/logo.png">
+    <meta property="og:url" content="https://afaq-frontend.vercel.app">
+    
+    <!-- إخفاء Loading Screen فوراً -->
+    <style>
+        .page-loader {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+    </style>
 </head>
 <body>
+    <!-- ============================================ -->
+    <!-- Progress Bar -->
+    <!-- ============================================ -->
+    <div class="progress-bar"></div>
+
     <!-- ============================================ -->
     <!-- Navigation Bar -->
     <!-- ============================================ -->
@@ -19,16 +64,23 @@
                 <li><a href="#home">الرئيسية</a></li>
                 <li><a href="#about">من نحن</a></li>
                 <li><a href="#services">خدماتنا</a></li>
-                <li><a href="#why-us">لماذا نحن</a></li>
+                <li><a href="portfolio.html">أعمالنا</a></li>
+                <li><a href="testimonials.html">آراء العملاء</a></li>
+                <li><a href="team.html">فريقنا</a></li>
+                <li><a href="faq.html">الأسئلة الشائعة</a></li>
+                <li><a href="pricing.html">الأسعار</a></li>
+                <li><a href="blog.html">المدونة</a></li>
+                <li><a href="partners.html">الشركاء</a></li>
                 <li><a href="#contact">اتصل بنا</a></li>
             </ul>
+            <button class="mobile-menu-toggle">☰</button>
         </nav>
         
         <div class="hero-content">
-            <h1>AFAQ HOLDINGS</h1>
-            <h2>حلول تحويلية عبر مختلف القطاعات</h2>
-            <p>نقود الابتكار مع التركيز على التنمية المستدامة لدفع النمو الاقتصادي</p>
-            <button class="cta-button">ابدأ معنا الآن</button>
+            <h1 data-aos="fade-down">AFAQ HOLDINGS</h1>
+            <h2 data-aos="fade-up" data-aos-delay="200">حلول تحويلية عبر مختلف القطاعات</h2>
+            <p data-aos="fade-up" data-aos-delay="400">نقود الابتكار مع التركيز على التنمية المستدامة لدفع النمو الاقتصادي</p>
+            <button class="cta-button" data-aos="zoom-in" data-aos-delay="600">ابدأ معنا الآن</button>
         </div>
     </header>
 
@@ -37,28 +89,28 @@
     <!-- ============================================ -->
     <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title">بناء المستقبل معاً!</h2>
-            <p class="section-description">
+            <h2 class="section-title" data-aos="fade-up">بناء المستقبل معاً!</h2>
+            <p class="section-description" data-aos="fade-up" data-aos-delay="100">
                 في شركة آفاق، نحن ملتزمون بشكل استراتيجي بتعزيز النمو المستدام من خلال الاستثمارات والمبادرات التعاونية. يقودنا فريقنا من المحترفين ذوي الخبرة في مجالات متنوعة، مع التركيز على الاحترام المتبادل والتأثير المجتمعي، لتحقيق النجاح التحويلي من خلال وضع عملائنا في قلب كل عملياتنا.
             </p>
             
             <div class="values-grid">
-                <div class="value-card">
+                <div class="value-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="icon-circle">🎯</div>
                     <h3>التفاني في التميز</h3>
                     <p>نسعى جاهدين لتحقيق أعلى المعايير في كل ما نقوم به</p>
                 </div>
-                <div class="value-card">
+                <div class="value-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="icon-circle">🤝</div>
                     <h3>الاحترام المتبادل والتعاون</h3>
                     <p>أساسي لنهجنا في العمل مع الشركاء والعملاء</p>
                 </div>
-                <div class="value-card">
+                <div class="value-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="icon-circle">✅</div>
                     <h3>العمل الجماعي من أجل النجاح</h3>
                     <p>من خلال تسخير قوة العمل الجماعي، نحقق نتائج استثنائية</p>
                 </div>
-                <div class="value-card">
+                <div class="value-card" data-aos="fade-up" data-aos-delay="400">
                     <div class="icon-circle">💼</div>
                     <h3>نهج يركز على العملاء</h3>
                     <p>هدفنا الوحيد هو تقديم حلول مخصصة تتجاوز التوقعات</p>
@@ -66,16 +118,16 @@
             </div>
 
             <div class="stats">
-                <div class="stat-item">
-                    <h3>87</h3>
+                <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+                    <h3 class="counter" data-target="87">0</h3>
                     <p>مبادرات رائدة عبر صناعات متعددة</p>
                 </div>
-                <div class="stat-item">
-                    <h3>435</h3>
+                <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+                    <h3 class="counter" data-target="435">0</h3>
                     <p>مشاريع تعاونية محققة</p>
                 </div>
-                <div class="stat-item">
-                    <h3>85</h3>
+                <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
+                    <h3 class="counter" data-target="85">0</h3>
                     <p>معدل رضا العملاء في الخدمة المتميزة</p>
                 </div>
             </div>
@@ -87,11 +139,11 @@
     <!-- ============================================ -->
     <section id="services" class="services">
         <div class="container">
-            <h2 class="section-title">تقديم الحلول وتعزيز النجاح</h2>
-            <p class="services-intro">من خلال مجموعتنا الشاملة من الخدمات، نحن ملتزمون بتجاوز توقعاتك ودفع النمو التحويلي</p>
+            <h2 class="section-title" data-aos="fade-up">تقديم الحلول وتعزيز النجاح</h2>
+            <p class="services-intro" data-aos="fade-up" data-aos-delay="100">من خلال مجموعتنا الشاملة من الخدمات، نحن ملتزمون بتجاوز توقعاتك ودفع النمو التحويلي</p>
             
             <div class="services-grid">
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
                     <img src="images/service-construction.jpg" alt="المقاولات العامة">
                     <div class="service-overlay">
                         <div class="service-icon">🏗️</div>
@@ -100,7 +152,7 @@
                     </div>
                 </div>
                 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
                     <img src="images/service-it.jpg" alt="خدمات تكنولوجيا المعلومات">
                     <div class="service-overlay">
                         <div class="service-icon">💻</div>
@@ -109,7 +161,7 @@
                     </div>
                 </div>
                 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
                     <img src="images/service-programming.jpg" alt="البرمجة وتطوير الأنظمة">
                     <div class="service-overlay">
                         <div class="service-icon">⚙️</div>
@@ -118,7 +170,7 @@
                     </div>
                 </div>
                 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
                     <img src="images/service-network.jpg" alt="الشبكات والبنية التحتية">
                     <div class="service-overlay">
                         <div class="service-icon">🌐</div>
@@ -127,7 +179,7 @@
                     </div>
                 </div>
                 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
                     <img src="images/service-security.jpg" alt="أنظمة المراقبة والكاميرات">
                     <div class="service-overlay">
                         <div class="service-icon">📹</div>
@@ -136,7 +188,7 @@
                     </div>
                 </div>
                 
-                <div class="service-card">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
                     <img src="images/service-realestate.jpg" alt="التطوير العقاري">
                     <div class="service-overlay">
                         <div class="service-icon">🏢</div>
@@ -153,24 +205,24 @@
     <!-- ============================================ -->
     <section id="why-us" class="why-us">
         <div class="container">
-            <h2 class="section-title">لماذا يجب أن تختار خدماتنا</h2>
+            <h2 class="section-title" data-aos="fade-up">لماذا يجب أن تختار خدماتنا</h2>
             <div class="why-grid">
-                <div class="why-card">
+                <div class="why-card" data-aos="flip-left" data-aos-delay="100">
                     <div class="why-icon">✅</div>
                     <h3>خبرة واسعة</h3>
                     <p>أكثر من 15 عاماً من الخبرة في مختلف المجالات التقنية والإنشائية</p>
                 </div>
-                <div class="why-card">
+                <div class="why-card" data-aos="flip-left" data-aos-delay="200">
                     <div class="why-icon">👥</div>
                     <h3>فريق محترف</h3>
                     <p>مهندسون وخبراء معتمدون في جميع التخصصات</p>
                 </div>
-                <div class="why-card">
+                <div class="why-card" data-aos="flip-left" data-aos-delay="300">
                     <div class="why-icon">⭐</div>
                     <h3>جودة مضمونة</h3>
                     <p>نلتزم بأعلى معايير الجودة العالمية في كل مشاريعنا</p>
                 </div>
-                <div class="why-card">
+                <div class="why-card" data-aos="flip-left" data-aos-delay="400">
                     <div class="why-icon">🛠️</div>
                     <h3>دعم مستمر</h3>
                     <p>خدمة عملاء متاحة على مدار الساعة لخدمتك</p>
@@ -184,11 +236,11 @@
     <!-- ============================================ -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">لنبدأ العمل معاً، تواصل معنا</h2>
-            <p class="section-description">يرجى ملء النموذج أدناه لطلب عرض أسعار أو الاتصال بنا</p>
+            <h2 class="section-title" data-aos="fade-up">لنبدأ العمل معاً، تواصل معنا</h2>
+            <p class="section-description" data-aos="fade-up" data-aos-delay="100">يرجى ملء النموذج أدناه لطلب عرض أسعار أو الاتصال بنا</p>
             
             <div class="contact-container">
-                <div class="contact-info">
+                <div class="contact-info" data-aos="fade-right">
                     <div class="info-item">
                         <span class="icon">📍</span>
                         <div>
@@ -223,7 +275,7 @@
                     </div>
                 </div>
                 
-                <div class="contact-form">
+                <div class="contact-form" data-aos="fade-left">
                     <form id="contactForm">
                         <div class="form-group">
                             <input type="text" id="name" placeholder="الاسم الكامل" required>
@@ -256,6 +308,26 @@
                 </div>
                 <p>تأسست في عام 2026 في مصر</p>
                 <p>نسعى لأن نكون في طليعة التنمية المستدامة</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="portfolio.html">معرض الأعمال</a></li>
+                    <li><a href="testimonials.html">آراء العملاء</a></li>
+                    <li><a href="team.html">فريق العمل</a></li>
+                    <li><a href="faq.html">الأسئلة الشائعة</a></li>
+                    <li><a href="pricing.html">الأسعار</a></li>
+                    <li><a href="blog.html">المدونة</a></li>
+                    <li><a href="partners.html">الشركاء</a></li>
+                </ul>
             </div>
             
             <div class="footer-section">
@@ -270,30 +342,59 @@
             </div>
             
             <div class="footer-section">
-                <h3>الشركة</h3>
-                <ul>
-                    <li><a href="#about">من نحن</a></li>
-                    <li><a href="#about">فريقنا</a></li>
-                    <li><a href="#contact">آخر الأخبار</a></li>
-                    <li><a href="#contact">اتصل بنا</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-section">
-                <h3>الدعم</h3>
-                <p>إذا كان لديك استفسار عام، يرجى مراسلتنا عبر البريد الإلكتروني</p>
-                <p><strong>afaqal_nukhba@outlook.com</strong></p>
+                <h3>تواصل معنا</h3>
+                <p><i class="fas fa-envelope"></i> afaqal_nukhba@outlook.com</p>
+                <p><i class="fas fa-phone"></i> +966591610282</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 anywhere, street, city</p>
             </div>
         </div>
         
         <div class="footer-bottom">
-            <p>&copy;  جميع الحقوق محفوظة | تصميم وتطوير بواسطة AFAQ HOLDINGS</p>
+            <p>&copy; 2026 جميع الحقوق محفوظة | AFAQ HOLDINGS</p>
         </div>
     </footer>
+
+    <!-- ============================================ -->
+    <!-- WhatsApp Floating Button -->
+    <!-- ============================================ -->
+    <a href="https://wa.me/966591610282?text=مرحباً، أريد الاستفسار عن خدماتكم" 
+       class="whatsapp-float" 
+       target="_blank"
+       aria-label="تواصل عبر واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ============================================ -->
+    <!-- Cookie Consent Banner -->
+    <!-- ============================================ -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <p>
+                <i class="fas fa-cookie-bite"></i>
+                نستخدم ملفات تعريف الارتباط (Cookies) لتحسين تجربتك وتقديم محتوى مخصص. 
+                باستمرارك في تصفح الموقع، فإنك توافق على استخدامنا لملفات تعريف الارتباط.
+            </p>
+            <div class="cookie-buttons">
+                <button class="accept-btn" onclick="acceptCookies()">موافق</button>
+                <button class="decline-btn" onclick="declineCookies()">رفض</button>
+            </div>
+        </div>
+    </div>
 
     <!-- ============================================ -->
     <!-- JavaScript -->
     <!-- ============================================ -->
     <script src="styles.js"></script>
+    
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-in-out'
+        });
+    </script>
 </body>
 </html>

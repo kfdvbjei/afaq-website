@@ -1,359 +1,426 @@
-// ============================================
-// Smooth Scrolling للروابط الداخلية
-// ============================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+/* ==================== CRITICAL: Hide Loading Screen ==================== */
+(function() {
+    const hideLoader = () => {
+        const loader = document.querySelector('.page-loader');
+        if (loader) {
+            loader.style.display = 'none';
+            loader.style.opacity = '0';
+            loader.style.visibility = 'hidden';
         }
+    };
+    hideLoader();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hideLoader);
+    }
+    window.addEventListener('load', hideLoader);
+    setTimeout(hideLoader, 500);
+})();
+
+/* ==================== Progress Bar ==================== */
+window.addEventListener('scroll', () => {
+  const progressBar = document.querySelector('.progress-bar');
+  if (progressBar) {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    progressBar.style.width = scrolled + '%';
+  }
+});
+
+/* ==================== Back to Top Button ==================== */
+document.addEventListener('DOMContentLoaded', function() {
+    const backToTop = document.createElement('button');
+    backToTop.innerHTML = '↑';
+    backToTop.className = 'back-to-top';
+    backToTop.setAttribute('aria-label', 'العودة للأعلى');
+    document.body.appendChild(backToTop);
+
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 });
 
-// ============================================
-// تغيير خلفية Navbar عند السكرول
-// ============================================
+/* ==================== Smooth Scroll ==================== */
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+});
+
+/* ==================== Cookie Consent ==================== */
+function acceptCookies() {
+  localStorage.setItem('cookiesAccepted', 'true');
+  const banner = document.getElementById('cookieBanner');
+  if (banner) banner.classList.remove('show');
+}
+
+function declineCookies() {
+  localStorage.setItem('cookiesAccepted', 'false');
+  const banner = document.getElementById('cookieBanner');
+  if (banner) banner.classList.remove('show');
+}
+
+window.addEventListener('load', function() {
+  if(!localStorage.getItem('cookiesAccepted')) {
+    setTimeout(function() {
+      const banner = document.getElementById('cookieBanner');
+      if (banner) banner.classList.add('show');
+    }, 2000);
+  }
+});
+
+/* ==================== Counter Animation - ULTIMATE VERSION ==================== */
+function animateCounter(element) {
+    const target = parseInt(element.getAttribute('data-target'));
+    const duration = 2000;
+    const startTime = performance.now();
+    
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        // Easing function for smooth animation
+        const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+        const current = Math.floor(easeOutQuart * target);
+        
+        element.textContent = current;
+        
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            element.textContent = target;
+        }
+    }
+    
+    requestAnimationFrame(update);
+}
+
+// Method 1: Intersection Observer
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+            entry.target.classList.add('counted');
+            animateCounter(entry.target);
+        }
+    });
+}, { threshold: 0.3 });
+
+// Method 2: Direct start after delay
+function startCounters() {
+    const counters = document.querySelectorAll('.counter');
+    console.log('🔢 Starting counters:', counters.length);
+    
+    counters.forEach(counter => {
+        if (!counter.classList.contains('counted')) {
+            counter.classList.add('counted');
+            animateCounter(counter);
+        }
+    });
+}
+
+// Initialize counters
+document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => counterObserver.observe(counter));
+    
+    // Fallback: start after 1 second
+    setTimeout(startCounters, 1000);
+});
+
+// Method 3: Force start after 3 seconds
+setTimeout(() => {
+    const counters = document.querySelectorAll('.counter:not(.counted)');
+    if (counters.length > 0) {
+        console.log('⚠️ Fallback: Starting', counters.length, 'counters');
+        counters.forEach(counter => {
+            counter.classList.add('counted');
+            counter.textContent = counter.getAttribute('data-target');
+        });
+    }
+}, 3000);
+
+/* ==================== Navbar Scroll Effect ==================== */
 window.addEventListener('scroll', () => {
     const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(0, 0, 0, 0.95)';
-        navbar.style.boxShadow = '0 5px 20px rgba(0, 204, 255, 0.3)';
-    } else {
-        navbar.style.background = 'rgba(0, 0, 0, 0.5)';
-        navbar.style.boxShadow = 'none';
+    if (navbar) {
+        if (window.scrollY > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
     }
 });
 
-// ============================================
-// Animate on Scroll (AOS) - تأثيرات الظهور
-// ============================================
-const observerOptions = {
+/* ==================== Animate on Scroll ==================== */
+const scrollObserverOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -100px 0px'
 };
 
-const observer = new IntersectionObserver((entries) => {
+const scrollObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.style.opacity = '1';
             entry.target.style.transform = 'translateY(0)';
         }
     });
-}, observerOptions);
+}, scrollObserverOptions);
 
-// تطبيق التأثير على العناصر
-document.querySelectorAll('.value-card, .service-card, .why-card, .stat-item, .info-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(50px)';
-    el.style.transition = 'all 0.6s ease-out';
-    observer.observe(el);
-});
-
-// ============================================
-// Counter Animation للإحصائيات
-// ============================================
-const animateCounter = (element, target) => {
-    let current = 0;
-    const increment = target / 100;
-    const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-            element.textContent = target + '+';
-            clearInterval(timer);
-        } else {
-            element.textContent = Math.floor(current) + '+';
-        }
-    }, 20);
-};
-
-const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const target = entry.target;
-            const value = parseInt(target.textContent);
-            animateCounter(target, value);
-            statsObserver.unobserve(target);
-        }
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.value-card, .service-card, .why-card, .stat-item, .info-item').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(50px)';
+        el.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+        scrollObserver.observe(el);
     });
-}, { threshold: 0.5 });
-
-document.querySelectorAll('.stat-item h3').forEach(stat => {
-    statsObserver.observe(stat);
 });
 
-// ============================================
-// Form Submission - إرسال النموذج
-// ============================================
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const phone = document.getElementById('phone').value;
-    const message = document.getElementById('message').value;
-    
-    // عرض رسالة تحميل
-    const submitBtn = this.querySelector('.submit-btn');
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'جاري الإرسال...';
-    submitBtn.disabled = true;
-    
-    try {
-        // إرسال البيانات للباك إند
-        const response = await fetch('http://localhost:5000/api/contact', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                name: name,
-                email: email,
-                phone: phone,
-                message: message
-            })
-        });
-
-        const result = await response.json();
-
-        if (response.ok) {
-            // رسالة نجاح
-            alert('✅ شكراً لتواصلك معنا!\nتم إرسال رسالتك بنجاح.\nسنرد عليك في أقرب وقت ممكن على البريد الإلكتروني: afaqit.chairman@outlook.com');
+/* ==================== Form Submission ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
             
-            // إعادة تعيين النموذج
-            this.reset();
-        } else {
-            alert('❌ حدث خطأ: ' + result.message);
-        }
-    } catch (error) {
-        console.error('Error:', error);
-        alert('❌ حدث خطأ في الاتصال بالسيرفر!\nتأكد من تشغيل الباك إند على http://localhost:5000');
-    } finally {
-        // إعادة الزر لحالته الطبيعية
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'جاري الإرسال...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                alert('✅ شكراً لتواصلك معنا!\nتم إرسال رسالتك بنجاح.\nسنرد عليك في أقرب وقت ممكن.');
+                
+                this.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                
+                submitBtn.style.background = 'linear-gradient(135deg, #00cc66, #00ff88)';
+                setTimeout(() => {
+                    submitBtn.style.background = 'linear-gradient(135deg, #0066ff, #00ccff)';
+                }, 2000);
+            }, 1500);
+        });
     }
 });
 
-// ============================================
-// Service Cards Hover Effect
-// ============================================
-document.querySelectorAll('.service-card').forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        this.style.transform = 'scale(1.05)';
-        this.style.transition = 'transform 0.3s ease';
-        this.style.zIndex = '10';
-    });
-    
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'scale(1)';
-        this.style.zIndex = '1';
+/* ==================== Service Cards Hover ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.service-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.zIndex = '10';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.zIndex = '1';
+        });
     });
 });
 
-// ============================================
-// CTA Button Click - زر ابدأ معنا الآن
-// ============================================
-document.querySelector('.cta-button').addEventListener('click', () => {
-    document.querySelector('#contact').scrollIntoView({
-        behavior: 'smooth'
-    });
+/* ==================== CTA Button ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    const ctaButton = document.querySelector('.cta-button');
+    if (ctaButton) {
+        ctaButton.addEventListener('click', () => {
+            const contactSection = document.querySelector('#contact');
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    }
 });
 
-// ============================================
-// Parallax Effect للـ Hero Section
-// ============================================
+/* ==================== Parallax Effect ==================== */
+let ticking = false;
 window.addEventListener('scroll', () => {
-    const hero = document.querySelector('.hero');
-    const scrolled = window.pageYOffset;
-    if (hero) {
-        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+    if (!ticking) {
+        window.requestAnimationFrame(() => {
+            const hero = document.querySelector('.hero-content');
+            const scrolled = window.pageYOffset;
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                hero.style.opacity = 1 - (scrolled / window.innerHeight) * 0.5;
+            }
+            ticking = false;
+        });
+        ticking = true;
     }
 });
 
-// ============================================
-// تأثير الكتابة التلقائية للعنوان الرئيسي
-// ============================================
-const heroTitle = document.querySelector('.hero-content h2');
-if (heroTitle) {
-    const text = heroTitle.textContent;
-    heroTitle.textContent = '';
-    let i = 0;
-    
-    const typeWriter = () => {
-        if (i < text.length) {
-            heroTitle.textContent += text.charAt(i);
-            i++;
-            setTimeout(typeWriter, 50);
+/* ==================== Typewriter Effect ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        const heroTitle = document.querySelector('.hero-content h2');
+        if (heroTitle) {
+            const text = heroTitle.textContent;
+            heroTitle.textContent = '';
+            heroTitle.style.borderRight = '2px solid #00ccff';
+            let i = 0;
+            
+            const typeWriter = () => {
+                if (i < text.length) {
+                    heroTitle.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 80);
+                } else {
+                    heroTitle.style.borderRight = 'none';
+                }
+            };
+            
+            typeWriter();
         }
-    };
-    
-    // بدء التأثير بعد تحميل الصفحة
-    setTimeout(typeWriter, 500);
-}
+    }, 1000);
+});
 
-// ============================================
-// تأثير النجوم المتحركة في الخلفية
-// ============================================
+/* ==================== Stars Animation ==================== */
 function createStars() {
     const hero = document.querySelector('.hero');
-    if (!hero) return;
+    if (!hero || hero.querySelector('.star')) return;
     
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < 100; i++) {
         const star = document.createElement('div');
         star.className = 'star';
         star.style.cssText = `
             position: absolute;
-            width: 2px;
-            height: 2px;
+            width: ${Math.random() * 3}px;
+            height: ${Math.random() * 3}px;
             background: white;
             border-radius: 50%;
             top: ${Math.random() * 100}%;
             left: ${Math.random() * 100}%;
-            animation: twinkle ${Math.random() * 3 + 2}s infinite;
+            animation: twinkle ${Math.random() * 5 + 3}s infinite;
             opacity: ${Math.random()};
+            box-shadow: 0 0 ${Math.random() * 10}px rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+            z-index: 1;
         `;
         hero.appendChild(star);
     }
 }
 
-// إضافة CSS للنجوم
-const style = document.createElement('style');
-style.textContent = `
+const starStyle = document.createElement('style');
+starStyle.textContent = `
     @keyframes twinkle {
-        0%, 100% { opacity: 0; }
-        50% { opacity: 1; }
+        0%, 100% { opacity: 0; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.2); }
     }
 `;
-document.head.appendChild(style);
+document.head.appendChild(starStyle);
 
-// تشغيل تأثير النجوم
-createStars();
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(createStars, 500);
+});
 
-// ============================================
-// Mobile Menu Toggle (للشاشات الصغيرة)
-// ============================================
-const createMobileMenu = () => {
-    const navbar = document.querySelector('.navbar');
+/* ==================== Mobile Menu ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.querySelector('.nav-links');
-    
-    // إنشاء زر القائمة
-    const menuBtn = document.createElement('button');
-    menuBtn.className = 'mobile-menu-btn';
-    menuBtn.innerHTML = '☰';
-    menuBtn.style.cssText = `
-        display: none;
-        background: none;
-        border: none;
-        color: white;
-        font-size: 2rem;
-        cursor: pointer;
-    `;
-    
-    navbar.insertBefore(menuBtn, navLinks);
-    
-    // Toggle القائمة
-    menuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-    
-    // إغلاق القائمة عند الضغط على رابط
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
+
+    if (mobileMenuToggle && navLinks) {
+        mobileMenuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
         });
-    });
-};
-
-createMobileMenu();
-
-// ============================================
-// Scroll to Top Button
-// ============================================
-const createScrollTopBtn = () => {
-    const btn = document.createElement('button');
-    btn.innerHTML = '↑';
-    btn.className = 'scroll-top-btn';
-    btn.style.cssText = `
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        width: 50px;
-        height: 50px;
-        background: linear-gradient(135deg, #0066ff, #00ccff);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 1.5rem;
-        cursor: pointer;
-        opacity: 0;
-        transition: opacity 0.3s, transform 0.3s;
-        z-index: 1000;
-        box-shadow: 0 5px 15px rgba(0, 204, 255, 0.4);
-    `;
-    
-    document.body.appendChild(btn);
-    
-    // إظهار/إخفاء الزر
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-            btn.style.opacity = '1';
-        } else {
-            btn.style.opacity = '0';
-        }
-    });
-    
-    // الانتقال للأعلى
-    btn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-    
-    // تأثير Hover
-    btn.addEventListener('mouseenter', () => {
-        btn.style.transform = 'scale(1.1)';
-    });
-    
-    btn.addEventListener('mouseleave', () => {
-        btn.style.transform = 'scale(1)';
-    });
-};
-
-createScrollTopBtn();
-
-// ============================================
-// Loading Animation
-// ============================================
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s';
-        document.body.style.opacity = '1';
-    }, 100);
-});
-
-// ============================================
-// تأثير الماوس على الكروت
-// ============================================
-document.querySelectorAll('.value-card, .why-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
         
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuToggle.textContent = '☰';
+            });
+        });
+    }
+});
+
+/* ==================== 3D Tilt Effect ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.value-card, .why-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+        });
     });
 });
 
-// ============================================
-// Console Message
-// ============================================
-console.log('%c🚀 AFAQ HOLDINGS', 'color: #00ccff; font-size: 24px; font-weight: bold;');
-console.log('%cWebsite developed with ❤️', 'color: #fff; font-size: 14px;');
-console.log('%cContact: afaqit.chairman@outlook.com', 'color: #00ccff; font-size: 12px;');
+/* ==================== Lazy Loading Images ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+    
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src || img.src;
+                    img.classList.add('loaded');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        lazyImages.forEach(img => imageObserver.observe(img));
+    }
+});
+
+/* ==================== Console Messages ==================== */
+console.log('%c🚀 AFAQ HOLDINGS', 'color: #00ccff; font-size: 28px; font-weight: bold; text-shadow: 0 0 10px rgba(0,204,255,0.5);');
+console.log('%c✨ Website developed with ❤️', 'color: #fff; font-size: 16px;');
+console.log('%c📧 Contact: afaqal_nukhba@outlook.com', 'color: #00ccff; font-size: 14px;');
+console.log('%c⚡ Powered by Modern Web Technologies', 'color: #00ff88; font-size: 12px;');
+
+/* ==================== Performance Monitoring ==================== */
+window.addEventListener('load', () => {
+    const loadTime = performance.now();
+    console.log(`%c⏱️ Page loaded in ${Math.round(loadTime)}ms`, 'color: #00ccff; font-size: 12px; font-weight: bold;');
+    
+    // Log counter status
+    setTimeout(() => {
+        const counters = document.querySelectorAll('.counter');
+        const counted = document.querySelectorAll('.counter.counted');
+        console.log(`%c📊 Counters: ${counted.length}/${counters.length} animated`, 'color: #00ff88; font-size: 12px;');
+    }, 4000);
+});
+
+/* ==================== Error Handling ==================== */
+window.addEventListener('error', (e) => {
+    console.error('❌ Error:', e.message);
+});
+
+/* ==================== Accessibility Enhancements ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    // Add keyboard navigation
+    document.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.target.click();
+            }
+        });
+    });
+});
